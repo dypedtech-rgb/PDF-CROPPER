@@ -2,16 +2,12 @@
    PDF CROPPER — Main Application Logic
    ========================================================= */
 
-import { PDFDocument } from 'pdf-lib';
-import * as pdfjsLib from 'pdfjs-dist';
-import JSZip from 'jszip';
-import { saveAs } from 'file-saver';
+// Utilizar dependencias globales del CDN (para soportar apertura local file:// sin Node.js/Vite)
+const { PDFDocument } = window.PDFLib;
+// pdfjsLib, JSZip y saveAs ya se inyectan en window por los scripts del HEAD.
 
-// Configure PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.mjs',
-  import.meta.url
-).toString();
+// Configurar el worker de PDF.js para que use el CDN exactamente igual a la versión de index.html
+window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 /* ─── State ─── */
 const state = {
